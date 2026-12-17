@@ -1,5 +1,4 @@
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 public class Biblioteca {
@@ -24,7 +23,7 @@ public class Biblioteca {
 
     public Libro buscarPorTitulo(String titulo) {
         for (Libro l : libros) {
-            if (l.getT() == titulo) {
+            if (titulo != null && titulo.equals(l.getT())) {
                 return l;
             }
         }
