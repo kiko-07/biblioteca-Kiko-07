@@ -37,7 +37,7 @@ public class Biblioteca {
                 cont++;
             }
         }
-        if (l.isPrestado() == true) {
+        if  (l.isPrestado()) {
             System.out.println("ERROR: " + l.getT() + " ya esta prestado");
             return false;
         }
