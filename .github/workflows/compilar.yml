@@ -24,3 +24,18 @@ jobs:
 
       - name: Ejecutar
         run: java -cp out Main
+
+      - name: Comprobar la salida
+        run: |
+          java -cp out Main > salida.txt
+          cat salida.txt
+          grep -F "Prestamo: El Quijote -> Ana Garcia Pons" salida.txt
+          grep -F "ERROR: El Quijote ya esta prestado" salida.txt
+          grep -F "ERROR: Leo ha llegado al maximo de prestamos" salida.txt
+          grep -F "Devolucion: El Quijote (19 dias) multa: 1.0" salida.txt
+          grep -F "Devolucion: Manolito Gafotas (35 dias) multa: 5.0" salida.txt
+          grep -F "Recaudado en multas: 6.0" salida.txt
+          grep -F "Encontrado: La sombra del viento de Carlos Ruiz Zafon" salida.txt
+          grep -F "INFORME Biblioteca Municipal de Xabia" salida.txt
+          grep -F "Libros: 6 (disponibles: 3, prestados: 3)" salida.txt
+          grep -F "Infantiles: 1 | Adultos: 2" salida.txt
