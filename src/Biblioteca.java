@@ -8,6 +8,11 @@ public class Biblioteca {
     private List<Socio> socios = new ArrayList<>();
     private List<Prestamo> prestamos = new ArrayList<>();
     private List<Prestamo> historico = new ArrayList<>();
+    private static final int DIAS_SIN_MULTA = 15;
+    private static final double MULTA_POR_DIA = 0.25;
+    private static final double MULTA_MAXIMA = 5.0;
+    private static final int ANYO_NOVEDAD = 2025;
+    private static final int EDAD_INFANTIL_MAX = 14;
 
     public Biblioteca(String nombre) {
         this.nombre = nombre;
@@ -74,10 +79,10 @@ public class Biblioteca {
         // calcular multa
         int x = hoy - enc.getD();
         double m = 0;
-        if (x > 15) {
-            m = (x - 15) * 0.25;
-            if (m > 5) {
-                m = 5;
+        if (x > DIAS_SIN_MULTA) {
+            m = (x - DIAS_SIN_MULTA) * MULTA_POR_DIA;
+            if (m > MULTA_MAXIMA) {
+                m = MULTA_MAXIMA;
             }
         }
         prestamos.remove(enc);
@@ -88,11 +93,10 @@ public class Biblioteca {
     }
 
     public boolean esNovedad(Libro l) {
-        return l.getAnyo() >= 2025;
+        return l.getAnyo() >= ANYO_NOVEDAD;
     }
 
     public void informe(int hoy) {
-        String aux = "";
         System.out.println("==============================");
         System.out.println("INFORME " + nombre + " - dia " + hoy);
         System.out.println("==============================");
@@ -112,10 +116,10 @@ public class Biblioteca {
             // calcular multa
             int x = hoy - p.getD();
             double m = 0;
-            if (x > 15) {
-                m = (x - 15) * 0.25;
-                if (m > 5) {
-                    m = 5;
+            if (x > DIAS_SIN_MULTA) {
+                m = (x - DIAS_SIN_MULTA) * MULTA_POR_DIA;
+                if (m > MULTA_MAXIMA) {
+                    m = MULTA_MAXIMA;
                 }
             }
             total = total + m;
@@ -133,7 +137,7 @@ public class Biblioteca {
         int inf = 0;
         int adu = 0;
         for (Socio s : socios) {
-            if (s.getEdad() < 14) {
+            if (s.getEdad() < EDAD_INFANTIL_MAX) {
                 inf++;
             } else {
                 adu++;
