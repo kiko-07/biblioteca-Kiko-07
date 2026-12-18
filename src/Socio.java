@@ -7,6 +7,10 @@ public class Socio {
     private String email;
     private int edad;
 
+    public Socio(String nombre, String apellidos, String dni, int edad) {
+        this(nombre, apellidos, dni, "", "", edad);
+    }
+
     public Socio(String nombre, String apellidos, String dni, String telefono, String email, int edad) {
         this.nombre = nombre;
         this.apellidos = apellidos;
