@@ -1,5 +1,7 @@
 public class Main {
 
+    private static final int DIA_INFORME = 50;
+
     public static void main(String[] args) {
         Biblioteca b = new Biblioteca("Biblioteca Municipal de Xabia");
 
@@ -8,7 +10,7 @@ public class Main {
         ejecutarPruebasPrestamos(b, libros, socios);
         probarBusqueda(b, libros[1], socios[2]);
 
-        b.informe(50);
+        b.informe(DIA_INFORME);
     }
 
     private static Libro[] cargarLibros(Biblioteca b) {
