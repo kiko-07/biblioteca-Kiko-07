@@ -9,7 +9,7 @@ public class Biblioteca {
     private List<Prestamo> prestamos = new ArrayList<>();
     private List<Prestamo> historico = new ArrayList<>();
     private static final int DIAS_SIN_MULTA = 15;
-    private static final double MULTA_POR_DIA = 0.25;
+    private static final double MULTA_POR_DIA = 0.5;
     private static final double MULTA_MAXIMA = 5.0;
     private static final int ANYO_NOVEDAD = 2025;
     private static final int EDAD_INFANTIL_MAX = 14;
