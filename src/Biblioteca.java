@@ -31,24 +31,33 @@ public class Biblioteca {
     }
 
     public boolean prestar(Libro l, Socio s, int dia) {
+        if (l.isPrestado()) {
+            System.out.println("ERROR: " + l.getT() + " ya esta prestado");
+            return false;
+        }
+        int cont = contarPrestamosSocio(s);
+        if (cont >= s.max()) {
+            System.out.println("ERROR: " + s.getNombre() + " ha llegado al maximo de prestamos");
+            return false;
+        }
+        registrarPrestamo(l, s, dia);
+        return true;
+    }
+
+    private int contarPrestamosSocio(Socio s) {
         int cont = 0;
         for (Prestamo p : prestamos) {
             if (p.getS().getDni().equals(s.getDni())) {
                 cont++;
             }
         }
-        if  (l.isPrestado()) {
-            System.out.println("ERROR: " + l.getT() + " ya esta prestado");
-            return false;
-        }
-        if (!(cont < s.max())) {
-            System.out.println("ERROR: " + s.getNombre() + " ha llegado al maximo de prestamos");
-            return false;
-        }
+        return cont;
+    }
+
+    private void registrarPrestamo(Libro l, Socio s, int dia) {
         l.setPrestado(true);
         prestamos.add(new Prestamo(l, s, dia));
         System.out.println("Prestamo: " + l.getT() + " -> " + s.getNombre() + " " + s.getApellidos());
-        return true;
     }
 
     public double devolver(Libro l, int hoy) {
